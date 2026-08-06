@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>29 Orkide - Büyülü Sevgi Macerası 🌸</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header & HUD -->
+        <header class="game-header">
+            <div class="logo-area">
+                <span class="game-title">29 Orkide 🌸</span>
+                <span class="sub-title">Büyülü Platform Macerası</span>
+            </div>
+
+            <div class="hud-stats">
+                <div class="hud-badge level-badge">
+                    <span class="hud-label">Bölüm</span>
+                    <span id="level-display" class="hud-value">1 / 10</span>
+                </div>
+                <div class="hud-badge orchid-badge">
+                    <span class="hud-label">Toplanan Orkide</span>
+                    <span id="orchid-display" class="hud-value">🌸 0 / 29</span>
+                </div>
+                <div class="hud-badge level-orchid-badge">
+                    <span class="hud-label">Bu Bölüm</span>
+                    <span id="level-orchid-display" class="hud-value">0 / 2</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <select id="level-select" class="level-select-dropdown" title="Bölüm Seç (Hızlı Geçiş)">
+                    <option value="0">Bölüm 1 🌅</option>
+                    <option value="1">Bölüm 2 🌲</option>
+                    <option value="2">Bölüm 3 ☁️</option>
+                    <option value="3">Bölüm 4 ⭐</option>
+                    <option value="4">Bölüm 5 🌸</option>
+                    <option value="5">Bölüm 6 💎</option>
+                    <option value="6">Bölüm 7 🌆</option>
+                    <option value="7">Bölüm 8 🌌</option>
+                    <option value="8">Bölüm 9 🏰</option>
+                    <option value="9">Bölüm 10 🌸 (Final)</option>
+                </select>
+                <button id="btn-audio" class="icon-btn" title="Müzik / Ses Efektleri">
+                    <span class="icon">🎵</span>
+                </button>
+                <button id="btn-restart" class="icon-btn" title="Bölümü Yeniden Başlat">
+                    <span class="icon">🔄</span>
+                </button>
+                <button id="btn-help" class="icon-btn" title="Kontroller & Bilgi">
+                    <span class="icon">❓</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Game Viewport -->
+        <main class="game-viewport">
+            <canvas id="game-canvas" width="960" height="540"></canvas>
+
+            <!-- Overlay Message Banner -->
+            <div id="game-overlay" class="overlay-hidden">
+                <div class="overlay-content">
+                    <h2 id="overlay-title">Tebrikler! 🎉</h2>
+                    <p id="overlay-subtitle">Bölüm Tamamlandı!</p>
+                    <button id="btn-next-level" class="btn-primary">Sonraki Bölüm ➔</button>
+                </div>
+            </div>
+
+            <!-- Initial Splash Screen (Shown first) -->
+            <div id="splash-screen" class="overlay-screen">
+                <div class="splash-card glass-panel">
+                    <div class="hero-heart-large">💖</div>
+                    <h1 class="splash-title">29 ORKİDE</h1>
+                    <p class="splash-subtitle">Büyülü Sevgi Macerası ✨</p>
+                    <button id="btn-splash-start" class="btn-primary btn-hero">OYUNA BAŞLA 🌸</button>
+                </div>
+            </div>
+
+            <!-- Start Screen Overlay Panel (Level Map & Controls) -->
+            <div id="start-screen" class="overlay-screen overlay-hidden">
+                <div class="start-card glass-panel">
+                    <div class="hero-badge">✨ Büyülü Platform Macerası ✨</div>
+                    <div class="hero-heart">💖</div>
+                    <h1>29 Orkide</h1>
+                    <p class="hero-desc">10 farklı dünyada geçen romantik bir serüven! Orkideleri ve mektupları topla, sevgiline kavuş.</p>
+                    
+                    <!-- 10 Level Progress Grid -->
+                    <div class="level-map-section">
+                        <div class="map-title-row">
+                            <span class="map-title-text">🗺️ Bölüm Seçimi & İlerleme</span>
+                            <span class="map-count-badge">10 Dünya</span>
+                        </div>
+                        <div class="start-level-grid" id="start-level-grid">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="controls-guide">
+                        <div class="guide-item">
+                            <span class="key-badge">Boşluk x2</span>
+                            <span>Çift Zıpla 🚀</span>
+                        </div>
+                        <div class="guide-item">
+                            <span class="key-badge">A / D</span>
+                            <span>Yürü ⬅️➡️</span>
+                        </div>
+                        <div class="guide-item">
+                            <span class="key-badge">X Tuşu</span>
+                            <span>Kalp At 💖</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-start-game" class="btn-primary btn-large">Maceraya Başla 🚀</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Touch Controls -->
+        <div id="touch-controls" class="touch-bar">
+            <div class="touch-group left-group">
+                <button id="btn-touch-left" class="touch-btn">◀ Sol</button>
+                <button id="btn-touch-right" class="touch-btn">Sağ ▶</button>
+            </div>
+            <div class="touch-group right-group">
+                <button id="btn-touch-attack" class="touch-btn btn-action-attack">💖 Kalp At</button>
+                <button id="btn-touch-flip" class="touch-btn btn-action-flip">🚀 Çift Zıpla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help / Instructions Modal -->
+    <div id="modal-help" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <button class="modal-close">&times;</button>
+            <h2>Nasıl Oynanır? 🎮</h2>
+            <div class="help-body">
+                <div class="help-section">
+                    <h3>🚀 Çift Zıplama (Double Jump)</h3>
+                    <p>Havada bir kez daha <strong>Boşluk (Space)</strong> tuşuna basarak çift zıplama yapabilir ve en yüksek platformlara kolayca ulaşabilirsin!</p>
+                </div>
+                <div class="help-section">
+                    <h3>🌅 10 Farklı Büyülü Dünya</h3>
+                    <p>Gün Batımı Sahili'nden Kuzey Işıkları'na ve Kiraz Çiçeği Bahçesi'ne kadar 10 benzersiz atmosferik uzun harita seni bekliyor.</p>
+                </div>
+                <div class="help-section">
+                    <h3>🌸 29 Orkide Kuralı</h3>
+                    <p>Haritalara dağıtılmış 29 orkideyi topla. Bölüm sonundaki sevgiline ulaşabilmek için <strong>o bölümdeki tüm orkideleri toplaman zorunludur!</strong></p>
+                </div>
+                <div class="help-section">
+                    <h3>🎶 Kendi Şarkınızı Yükleyin</h3>
+                    <p>Ses ayarları menüsünden favori romantik şarkınızı (MP3) yükleyebilirsiniz!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio & Custom Music Modal -->
+    <div id="modal-audio" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <button class="modal-close">&times;</button>
+            <h2>Müzik & Ses Ayarları 🎵</h2>
+            <div class="audio-options">
+                <div class="option-row">
+                    <span>Arka Plan Müziği:</span>
+                    <button id="btn-toggle-bgm" class="btn-toggle active">Açık</button>
+                </div>
+                <div class="option-row">
+                    <span>Ses Efektleri:</span>
+                    <button id="btn-toggle-sfx" class="btn-toggle active">Açık</button>
+                </div>
+                <div class="option-row custom-music-row">
+                    <span>Kendi Şarkınızı Yükleyin (MP3):</span>
+                    <input type="file" id="custom-audio-input" accept="audio/*">
+                    <label for="custom-audio-input" class="btn-secondary">📁 Dosya Seç</label>
+                </div>
+                <div id="custom-audio-name" class="file-name-display">Büyük Final için özel şarkınızı yükleyebilirsiniz ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grand Finale Reward Modal -->
+    <div id="modal-finale" class="modal-backdrop hidden">
+        <div class="finale-card glass-panel">
+            <div class="finale-header">
+                <div class="sparkles-container">✨ 🌸 ✨</div>
+                <h1 class="finale-title" id="finale-date-title">29 Orkide - Seni Çok Seviyorum 🌸✨</h1>
+                <p class="finale-subtitle">Tüm 29 orkideyi topladın ve güvenli limanına ulaştın! ❤️</p>
+            </div>
+
+            <div class="finale-body">
+                <!-- Love Letter (Non-editable) -->
+                <div class="letter-box">
+                    <div class="letter-header">
+                        <span>💌 Sana Özel Bir Not:</span>
+                    </div>
+                    <div id="letter-content" class="letter-text">
+                        "Sevgilim... 🌸<br><br>
+                        Aramızdaki kilometreler ne kadar uzun olursa olsun, her nefesimde ve her hayalimde kalbim sadece seninle atıyor. Yanımda olmadığın anlarda bile varlığınla ruhumu ısıtıyor, hayatıma sonsuz bir huzur veriyorsun...<br><br>
+                        Bu büyülü yolda senin için topladığım 29 orkide gibi sevgimiz de her geçen gün daha güzel açsın. Gözlerine bakıp sımsıkı sarılacağımız o günü iple çekiyorum. Seni her şeyden çok seviyorum... 💕"
+                    </div>
+                </div>
+
+                <!-- Romantic Polaroid Photo Gallery -->
+                <div class="photo-gallery-section">
+                    <h3>📷 Unutulmaz Anılarımız</h3>
+
+                    <div class="polaroid-grid" id="polaroid-container">
+                        <div class="polaroid-card">
+                            <div class="photo-frame">
+                                <img src="1an (1).jpeg" alt="Anı 1" class="user-photo photo-pos-1">
+                            </div>
+                        </div>
+
+                        <div class="polaroid-card">
+                            <div class="photo-frame">
+                                <img src="1an (2).jpeg" alt="Anı 2" class="user-photo photo-pos-2">
+                            </div>
+                        </div>
+
+                        <div class="polaroid-card">
+                            <div class="photo-frame">
+                                <img src="1an (3).jpeg" alt="Anı 3" class="user-photo photo-pos-3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="finale-footer">
+                <button id="btn-replay-game" class="btn-primary btn-large">Yeniden Oyna 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Letter Pickup Modal Popup -->
+    <div id="modal-letter" class="modal-backdrop hidden">
+        <div class="letter-popup-card glass-panel">
+            <div class="letter-popup-header">
+                <span class="letter-popup-icon">💌</span>
+            </div>
+            <div class="letter-popup-body">
+                <p class="letter-popup-text">Sevgilin seni her şeyden çok seviyor.</p>
+                <p class="letter-popup-signature">Ali Kartal</p>
+            </div>
+            <button id="btn-letter-ok" class="btn-primary btn-large">Tamam 💖</button>
+        </div>
+    </div>
+
+    <!-- Romantic Interactive Test Modal -->
+    <div id="modal-quiz" class="modal-backdrop hidden">
+        <div class="quiz-card glass-panel">
+            <div class="quiz-heart-icon">💖</div>
+            <h2 id="quiz-title" class="quiz-title">Oyuna başlamadan önce ufak bir test için hazır mısın?</h2>
+            <div id="quiz-msg-box" class="quiz-msg-box hidden">
+                <p id="quiz-msg-text" class="quiz-text"></p>
+            </div>
+            <div id="quiz-btn-group" class="quiz-btn-group">
+                <button id="btn-quiz-yes" class="btn-primary btn-large">EVET 🌸</button>
+                <button id="btn-quiz-no" class="btn-secondary btn-large hidden">HAYIR BİLMİYORUM 💔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="sprites.js"></script>
+    <script src="levels.js"></script>
+    <script src="finale.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
